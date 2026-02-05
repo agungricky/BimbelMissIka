@@ -2,9 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\Theme;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,9 +19,24 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $user = User::create([
+            'username' => 'admin',
+            'password' => Hash::make('admin'),
+            'role' => 'admin',
+            'nama' => 'Ika Maria Daniati',
+            'alamat' => 'Sidowarek Pare',
+            'no_telp' => '082233445566',
+            'foto' => null,
+            'kelas' => null,
+            'sekolah_id' => null,
+        ]);
+
+        Theme::create([
+            'logo' => 'blue',
+            'navbar' => 'blue2',
+            'sidebar' => 'white',
+            'background' => 'bg1',
+            'user_id' => $user->id,
         ]);
     }
 }

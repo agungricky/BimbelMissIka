@@ -27,6 +27,7 @@ $('.changeLogoHeaderColor').on('click', function(){
 
 	$(this).parent().find('.changeLogoHeaderColor').removeClass("selected");
 	$(this).addClass("selected");
+	saveTheme('logo', $(this).attr('data-color'));
 	customCheckColor();
 	layoutsColors();
 });
@@ -40,6 +41,7 @@ $('.changeTopBarColor').on('click', function(){
 
 	$(this).parent().find('.changeTopBarColor').removeClass("selected");
 	$(this).addClass("selected");
+	saveTheme('navbar', $(this).attr('data-color'));
 	layoutsColors();
 });
 
@@ -52,6 +54,7 @@ $('.changeSideBarColor').on('click', function(){
 
 	$(this).parent().find('.changeSideBarColor').removeClass("selected");
 	$(this).addClass("selected");
+	saveTheme('sidebar', $(this).attr('data-color'));
 	layoutsColors();
 });
 
@@ -60,17 +63,29 @@ $('.changeBackgroundColor').on('click', function(){
 	$('body').attr('data-background-color', $(this).attr('data-color'));
 	$(this).parent().find('.changeBackgroundColor').removeClass("selected");
 	$(this).addClass("selected");
+	saveTheme('background', $(this).attr('data-color'));
 });
 
 function customCheckColor(){
 	var logoHeader = $('.logo-header').attr('data-background-color');
 	if (logoHeader !== "white") {
-		$('.logo-header .navbar-brand').attr('src', '../assets/img/logo.svg');
+		$('.logo-header .navbar-brand').attr('src', '../assets/img/logo2.png');
 	} else {
-		$('.logo-header .navbar-brand').attr('src', '../assets/img/logo2.svg');
+		$('.logo-header .navbar-brand').attr('src', '../assets/img/logo2.png');
 	}
 }
 
+function saveTheme(type, color) {
+	$.ajax({
+		url: '/save-theme',
+		method: 'POST',
+		data: {
+			_token: $('meta[name="csrf-token"]').attr('content'),
+			type: type,
+			color: color
+		}
+	});
+}
 
 var toggle_customSidebar = false,
 custom_open = 0;

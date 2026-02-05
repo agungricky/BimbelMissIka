@@ -26,8 +26,12 @@ return new class extends Migration
             $table->string('alamat');
             $table->string('no_telp')->nullable();
             $table->string('foto')->nullable();
-            $table->integer('kelas');
-            $table->foreignId('sekolah_id')->references('id')->on('sekolahs')->onDelete('cascade');
+            $table->integer('kelas')->nullable();
+            $table->foreignId('sekolah_id')
+                ->nullable()
+                ->constrained('sekolahs')
+                ->cascadeOnDelete();
+
             $table->rememberToken();
             $table->timestamps();
         });
